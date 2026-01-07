@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vacations by Makayla — Travel Planning (Disney, Cruises, Universal, All-Inclusive)</title>
+  <meta name="description" content="Vacations by Makayla — certified travel agent specializing in Disney, cruises, Universal, and all-inclusive resorts. Get a custom quote at no extra cost."/>
+  <style>
+    :root{
+      --bg0:#070717;
+      --bg1:#0b0b23;
+      --card:rgba(255,255,255,.08);
+      --card2:rgba(255,255,255,.12);
+      --border:rgba(255,255,255,.16);
+      --text:#f5f6ff;
+      --muted:rgba(245,246,255,.75);
+
+      --p1:#ff4fd8; /* pink */
+      --p2:#7c5cff; /* purple */
+      --p3:#3de5ff; /* cyan */
+      --p4:#00ffa8; /* mint */
+      --p5:#ffd54a; /* gold */
+
+      --shadow: 0 24px 80px rgba(0,0,0,.55);
+      --radius: 22px;
+      --radius2: 28px;
+      --max: 1120px;
+
+      --ring: 0 0 0 3px rgba(61,229,255,.18), 0 0 0 8px rgba(255,79,216,.12);
+      --ease: cubic-bezier(.2,.9,.2,1);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background:
+        radial-gradient(1200px 700px at 20% 15%, rgba(255,79,216,.30), transparent 55%),
+        radial-gradient(1100px 750px at 85% 25%, rgba(61,229,255,.26), transparent 50%),
+        radial-gradient(1000px 900px at 40% 90%, rgba(124,92,255,.24), transparent 55%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+
+    a{color:inherit; text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 20px}
+    .glowline{
+      height:1px;
+      background:linear-gradient(90deg, transparent, rgba(255,255,255,.20), transparent);
+      margin:28px 0;
+    }
+
+    /* ====== Top Nav ====== */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(14px);
+      background:linear-gradient(180deg, rgba(10,10,30,.72), rgba(10,10,30,.45));
+      border-bottom:1px solid rgba(255,255,255,.10);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px;
+      padding:14px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      min-width: 240px;
+    }
+    .brand-badge{
+      width:38px; height:38px; border-radius:14px;
+      background:
+        radial-gradient(circle at 35% 35%, rgba(255,255,255,.9), rgba(255,255,255,.2) 40%, transparent 60%),
+        linear-gradient(135deg, var(--p1), var(--p2), var(--p3));
+      box-shadow: 0 10px 32px rgba(255,79,216,.25);
+      position:relative;
+      overflow:hidden;
+    }
+    .brand-badge::after{
+      content:"";
+      position:absolute; inset:-40%;
+      background:conic-gradient(from 30deg, rgba(255,255,255,.0), rgba(255,255,255,.55), rgba(255,255,255,.0));
+      animation: spin 7s linear infinite;
+      opacity:.35;
+    }
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .brand-title{line-height:1.1}
+    .brand-title strong{display:block; font-size:14px; letter-spacing:.5px}
+    .brand-title span{display:block; font-size:12px; color:var(--muted)}
+
+    .nav-links{
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .chip{
+      padding:10px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      color:rgba(255,255,255,.88);
+      transition: transform .18s var(--ease), background .18s var(--ease), border-color .18s var(--ease);
+      user-select:none;
+    }
+    .chip:hover{transform: translateY(-2px); background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.18)}
+    .chip.primary{
+      background:linear-gradient(135deg, rgba(255,79,216,.24), rgba(61,229,255,.18));
+      border-color:rgba(255,255,255,.18);
+      box-shadow: 0 14px 38px rgba(61,229,255,.12);
+    }
+    .burger{display:none}
+
+    /* ====== Hero ====== */
+    .hero{
+      padding:42px 0 10px;
+      position:relative;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:20px;
+      align-items:stretch;
+    }
+    .hero-card{
+      border-radius: var(--radius2);
+      background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.05));
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .hero-card::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(700px 420px at 20% 15%, rgba(255,79,216,.30), transparent 55%),
+        radial-gradient(600px 420px at 85% 25%, rgba(61,229,255,.22), transparent 55%),
+        radial-gradient(640px 520px at 55% 95%, rgba(124,92,255,.22), transparent 60%);
+      pointer-events:none;
+      filter:saturate(1.1);
+    }
+    .hero-content{
+      position:relative;
+      padding:26px 26px 20px;
+    }
+    .eyebrow{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.22);
+      color:rgba(255,255,255,.92);
+      font-size:12px;
+      letter-spacing:.6px;
+      text-transform:uppercase;
+      user-select:none;
+    }
+    .spark{
+      width:10px; height:10px; border-radius:50%;
+      background: linear-gradient(135deg, var(--p5), var(--p1));
+      box-shadow: 0 0 0 4px rgba(255,213,74,.10), 0 0 30px rgba(255,79,216,.35);
+    }
+
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(32px, 4vw, 54px);
+      letter-spacing:-.6px;
+      line-height:1.05;
+    }
+    .grad{
+      background: linear-gradient(90deg, var(--p5), var(--p1), var(--p3));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .sub{
+      margin:0;
+      color:rgba(245,246,255,.82);
+      font-size:15.5px;
+      line-height:1.55;
+      max-width: 60ch;
+    }
+
+    .cta-row{
+      display:flex; gap:12px; flex-wrap:wrap;
+      margin-top:18px;
+      align-items:center;
+    }
+    .btn{
+      cursor:pointer;
+      border:none;
+      border-radius: 16px;
+      padding:12px 14px;
+      background: rgba(255,255,255,.08);
+      color:var(--text);
+      border:1px solid rgba(255,255,255,.14);
+      transition: transform .18s var(--ease), filter .18s var(--ease), background .18s var(--ease);
+      display:inline-flex; align-items:center; gap:10px;
+      user-select:none;
+    }
+    .btn:hover{transform: translateY(-2px); background:rgba(255,255,255,.11)}
+    .btn:active{transform: translateY(0px) scale(.98)}
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(255,79,216,.28), rgba(61,229,255,.18));
+      border-color: rgba(255,255,255,.18);
+      box-shadow: 0 18px 44px rgba(255,79,216,.18);
+    }
+    .btn .dot{
+      width:10px; height:10px; border-radius:50%;
+      background: linear-gradient(135deg, var(--p4), var(--p3));
+      box-shadow: 0 0 0 4px rgba(61,229,255,.10);
+    }
+    .btn .icon{
+      width:18px; height:18px; display:inline-block;
+      filter: drop-shadow(0 10px 10px rgba(0,0,0,.25));
+    }
+
+    .hero-mini{
+      display:grid;
+      grid-template-rows: auto 1fr;
+      gap: 14px;
+      padding:18px;
+      position:relative;
+    }
+
+    /* “Interactive” floaty tiles */
+    .float-tiles{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+      position:relative;
+      z-index:2;
+    }
+    .tile{
+      border-radius: 18px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      padding:12px 12px 10px;
+      transition: transform .18s var(--ease), background .18s var(--ease), border-color .18s var(--ease);
+      position:relative;
+      overflow:hidden;
+      cursor:pointer;
+      user-select:none;
+    }
+    .tile::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(220px 160px at 20% 20%, rgba(255,213,74,.16), transparent 65%),
+                  radial-gradient(220px 160px at 90% 20%, rgba(61,229,255,.14), transparent 65%),
+                  radial-gradient(220px 180px at 60% 110%, rgba(255,79,216,.14), transparent 65%);
+      opacity:.9;
+      pointer-events:none;
+    }
+    .tile:hover{
+      transform: translateY(-3px) rotate(-.2deg);
+      background: rgba(255,255,255,.10);
+      border-color: rgba(255,255,255,.18);
+    }
+    .tile-top{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px;
+      position:relative;
+    }
+    .tile h3{
+      margin:0;
+      font-size:13px;
+      letter-spacing:.3px;
+    }
+    .pill{
+      font-size:11px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.22);
+      color:rgba(255,255,255,.85);
+      position:relative;
+    }
+    .tile p{
+      margin:8px 0 0;
+      color:rgba(245,246,255,.78);
+      font-size:12.5px;
+      line-height:1.35;
+      position:relative;
+    }
+
+    /* Magical orbit */
+    .orbit{
+      position:absolute;
+      inset: -60px -60px auto auto;
+      width:220px; height:220px;
+      opacity:.9;
+      pointer-events:none;
+      filter: drop-shadow(0 20px 22px rgba(0,0,0,.35));
+    }
+    .orbit svg{width:100%; height:100%}
+    .orbit circle{fill:none; stroke: rgba(255,255,255,.10); stroke-width:1.3}
+    .orbit .planet{
+      fill:url(#g1);
+      animation: orbit 8s linear infinite;
+      transform-origin: 110px 110px;
+    }
+    @keyframes orbit{to{transform: rotate(360deg)}}
+
+    /* ====== Section Common ====== */
+    section{padding:18px 0}
+    .section-head{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:12px; flex-wrap:wrap;
+      margin: 20px 0 10px;
+    }
+    .section-head h2{
+      margin:0;
+      font-size:22px;
+      letter-spacing:-.2px;
+    }
+    .section-head p{
+      margin:0;
+      color: var(--muted);
+      font-size:13.5px;
+      max-width:60ch;
+      line-height:1.45;
+    }
+
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .card{
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.12);
+      padding:14px;
+      box-shadow: 0 18px 60px rgba(0,0,0,.25);
+      position:relative;
+      overflow:hidden;
+    }
+    .card::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(320px 220px at 20% 15%, rgba(124,92,255,.18), transparent 58%),
+                  radial-gradient(320px 220px at 85% 25%, rgba(61,229,255,.16), transparent 62%),
+                  radial-gradient(320px 220px at 50% 120%, rgba(255,79,216,.14), transparent 60%);
+      pointer-events:none;
+      opacity:.9;
+    }
+    .card > *{position:relative}
+    .tag{
+      display:inline-flex; gap:8px; align-items:center;
+      font-size:12px;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.20);
+      color:rgba(255,255,255,.88);
+      margin-bottom:10px;
+      user-select:none;
+    }
+    .tag i{
+      width:9px; height:9px; border-radius:50%;
+      display:inline-block;
+      background: linear-gradient(135deg, var(--p5), var(--p1));
+      box-shadow: 0 0 0 4px rgba(255,213,74,.08);
+    }
+    .card h3{margin:0 0 8px; font-size:16px}
+    .card p{margin:0; color:rgba(245,246,255,.78); font-size:13.5px; line-height:1.45}
+
+    /* ====== Destinations Carousel ====== */
+    .carousel{
+      display:flex; gap:12px;
+      overflow:auto;
+      padding: 10px 4px 14px;
+      scroll-snap-type:x mandatory;
+      scrollbar-width: thin;
+    }
+    .carousel::-webkit-scrollbar{height:10px}
+    .carousel::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14); border-radius:999px}
+    .spot{
+      min-width: 310px;
+      scroll-snap-align:start;
+      border-radius: 22px;
+      background: rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.12);
+      overflow:hidden;
+      position:relative;
+      box-shadow: 0 22px 72px rgba(0,0,0,.28);
+    }
+    .spot .img{
+      height: 148px;
+      background:
+        radial-gradient(120px 90px at 20% 30%, rgba(255,255,255,.18), transparent 60%),
+        linear-gradient(135deg, rgba(255,79,216,.32), rgba(124,92,255,.18), rgba(61,229,255,.22));
+      position:relative;
+    }
+    .spot .img::after{
+      content:"";
+      position:absolute; inset:-40%;
+      background: conic-gradient(from 120deg, rgba(255,255,255,.0), rgba(255,255,255,.35), rgba(255,255,255,.0));
+      animation: spin 10s linear infinite;
+      opacity:.25;
+    }
+    .spot .body{
+      padding: 14px 14px 16px;
+      position:relative;
+    }
+    .spot .row{
+      display:flex; justify-content:space-between; align-items:center; gap:10px;
+    }
+    .spot h4{margin:0; font-size:15px}
+    .meter{
+      display:flex; gap:6px; align-items:center;
+      font-size:11px; color:rgba(245,246,255,.74);
+      padding:6px 10px;
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:999px;
+      background:rgba(0,0,0,.20);
+      user-select:none;
+    }
+    .meter span{
+      width:9px; height:9px; border-radius:50%;
+      background: linear-gradient(135deg, var(--p4), var(--p3));
+      box-shadow: 0 0 0 4px rgba(0,255,168,.08);
+    }
+    .spot p{margin:10px 0 0; color:rgba(245,246,255,.78); font-size:13px; line-height:1.4}
+
+    /* ====== Testimonials ====== */
+    .quotes{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:14px;
+      align-items:stretch;
+    }
+    .quote{
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.12);
+      padding:16px;
+      position:relative;
+      overflow:hidden;
+    }
+    .quote::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(360px 220px at 20% 15%, rgba(255,213,74,.14), transparent 60%),
+        radial-gradient(360px 240px at 90% 20%, rgba(61,229,255,.14), transparent 60%),
+        radial-gradient(360px 260px at 50% 120%, rgba(255,79,216,.12), transparent 60%);
+      opacity:.9;
+      pointer-events:none;
+    }
+    .quote > *{position:relative}
+    .quote .big{
+      font-size:16px;
+      margin:0;
+      line-height:1.55;
+      color:rgba(245,246,255,.88);
+    }
+    .who{
+      margin-top:12px;
+      display:flex; align-items:center; gap:10px;
+      color:rgba(245,246,255,.76);
+      font-size:12.5px;
+    }
+    .avatar{
+      width:34px; height:34px; border-radius:14px;
+      background: linear-gradient(135deg, rgba(255,79,216,.35), rgba(61,229,255,.20));
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow: 0 12px 34px rgba(0,0,0,.25);
+      position:relative;
+      overflow:hidden;
+    }
+    .avatar::after{
+      content:"";
+      position:absolute; inset:-30%;
+      background: conic-gradient(from 20deg, rgba(255,255,255,0), rgba(255,255,255,.45), rgba(255,255,255,0));
+      animation: spin 9s linear infinite;
+      opacity:.22;
+    }
+
+    /* ====== Lead Form ====== */
+    .form{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+      margin-top:10px;
+    }
+    .field{
+      display:flex; flex-direction:column; gap:7px;
+    }
+    label{
+      font-size:12px;
+      color:rgba(245,246,255,.78);
+      letter-spacing:.2px;
+    }
+    input, select, textarea{
+      padding:12px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.22);
+      color: var(--text);
+      outline:none;
+      transition: box-shadow .18s var(--ease), border-color .18s var(--ease), transform .18s var(--ease);
+    }
+    textarea{min-height:110px; resize:vertical}
+    input:focus, select:focus, textarea:focus{
+      box-shadow: var(--ring);
+      border-color: rgba(255,255,255,.26);
+    }
+    .form .full{grid-column: 1 / -1}
+    .form-actions{
+      display:flex; gap:12px; align-items:center; flex-wrap:wrap;
+      grid-column: 1 / -1;
+      margin-top:6px;
+    }
+    .hint{
+      color:rgba(245,246,255,.65);
+      font-size:12.5px;
+    }
+
+    /* ====== Social scroller mock ====== */
+    .social{
+      display:grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap:14px;
+      align-items:stretch;
+    }
+    .feed{
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.07);
+      overflow:hidden;
+      position:relative;
+      min-height: 320px;
+    }
+    .feed::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(420px 300px at 20% 20%, rgba(255,79,216,.16), transparent 60%),
+                  radial-gradient(420px 300px at 90% 30%, rgba(61,229,255,.14), transparent 60%),
+                  radial-gradient(420px 300px at 50% 120%, rgba(124,92,255,.14), transparent 60%);
+      opacity:.95;
+      pointer-events:none;
+    }
+    .feed > *{position:relative}
+    .feed-top{
+      padding:14px;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+    }
+    .feed-top strong{font-size:13.5px}
+    .feed-list{
+      height: 270px;
+      overflow:auto;
+      padding: 12px;
+    }
+    .post{
+      display:flex; gap:10px;
+      padding:10px;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.14);
+      margin-bottom:10px;
+      transition: transform .18s var(--ease), background .18s var(--ease), border-color .18s var(--ease);
+      cursor:pointer;
+      user-select:none;
+    }
+    .post:hover{
+      transform: translateY(-2px);
+      background: rgba(0,0,0,.20);
+      border-color: rgba(255,255,255,.18);
+    }
+    .thumb{
+      width:54px; height:54px; border-radius: 16px;
+      background: linear-gradient(135deg, rgba(255,213,74,.26), rgba(255,79,216,.18), rgba(61,229,255,.18));
+      border:1px solid rgba(255,255,255,.16);
+      flex: 0 0 auto;
+      position:relative;
+      overflow:hidden;
+    }
+    .thumb::after{
+      content:"";
+      position:absolute; inset:-30%;
+      background: conic-gradient(from 30deg, rgba(255,255,255,0), rgba(255,255,255,.45), rgba(255,255,255,0));
+      animation: spin 10s linear infinite;
+      opacity:.18;
+    }
+    .post .meta{
+      display:flex; flex-direction:column; gap:4px;
+    }
+    .post .meta b{font-size:13px}
+    .post .meta span{font-size:12px; color:rgba(245,246,255,.70); line-height:1.35}
+
+    /* ====== Footer ====== */
+    footer{
+      padding: 22px 0 36px;
+      color:rgba(245,246,255,.72);
+      font-size:12.5px;
+    }
+    .foot{
+      display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;
+      align-items:center;
+    }
+    .contact-mini{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+    }
+    .mini{
+      padding:8px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+    }
+
+    /* ====== Modal ====== */
+    .modal-backdrop{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.55);
+      display:none;
+      align-items:center; justify-content:center;
+      padding: 18px;
+      z-index:100;
+      backdrop-filter: blur(10px);
+    }
+    .modal{
+      width:min(760px, 100%);
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+      border:1px solid rgba(255,255,255,.16);
+      box-shadow: 0 28px 110px rgba(0,0,0,.65);
+      overflow:hidden;
+      position:relative;
+    }
+    .modal::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(520px 360px at 20% 20%, rgba(255,79,216,.22), transparent 62%),
+        radial-gradient(540px 380px at 90% 25%, rgba(61,229,255,.18), transparent 62%),
+        radial-gradient(540px 420px at 55% 120%, rgba(255,213,74,.16), transparent 62%);
+      opacity:.95;
+      pointer-events:none;
+    }
+    .modal > *{position:relative}
+    .modal-head{
+      padding: 16px 16px 14px;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      border-bottom:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+    }
+    .modal-head strong{font-size:14px}
+    .x{
+      border:none;
+      width:38px; height:38px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.14);
+      color: var(--text);
+      cursor:pointer;
+      transition: transform .18s var(--ease), background .18s var(--ease);
+    }
+    .x:hover{transform: translateY(-2px); background: rgba(255,255,255,.11)}
+    .modal-body{
+      padding: 16px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .quiz-card{
+      border-radius: 22px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      padding:14px;
+    }
+    .quiz-card h4{margin:0 0 10px; font-size:15px}
+    .quiz-card .row{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
+    .result{
+      border-radius: 22px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      padding:14px;
+      min-height: 240px;
+      position:relative;
+      overflow:hidden;
+    }
+    .result::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(360px 260px at 30% 20%, rgba(124,92,255,.22), transparent 60%),
+                  radial-gradient(360px 260px at 90% 30%, rgba(255,79,216,.16), transparent 60%);
+      opacity:.9;
+      pointer-events:none;
+    }
+    .result > *{position:relative}
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      font-size:12px;
+      margin-bottom:10px;
+    }
+    .badge .b{
+      width:10px; height:10px; border-radius:50%;
+      background: linear-gradient(135deg, var(--p5), var(--p1));
+      box-shadow: 0 0 0 4px rgba(255,213,74,.08);
+    }
+    .small{
+      font-size:12.5px;
+      color: rgba(245,246,255,.74);
+      line-height:1.45;
+    }
+
+    /* ====== Pixie dust cursor trail ====== */
+    .dust{
+      position: fixed;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      pointer-events:none;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.85), rgba(255,255,255,.05) 55%, transparent 70%),
+                  linear-gradient(135deg, rgba(255,213,74,.9), rgba(255,79,216,.7), rgba(61,229,255,.7));
+      filter: blur(.1px);
+      opacity: 0;
+      transform: translate(-50%,-50%) scale(.8);
+      animation: dust 850ms var(--ease) forwards;
+      mix-blend-mode: screen;
+      z-index: 999;
+    }
+    @keyframes dust{
+      0%{opacity:.0; transform: translate(-50%,-50%) scale(.6)}
+      15%{opacity:.9}
+      100%{opacity:0; transform: translate(-50%,-80px) scale(1.2)}
+    }
+
+    /* ====== Confetti ====== */
+    .confetti{
+      position: fixed;
+      top:-12px;
+      width: 10px;
+      height: 14px;
+      opacity:.95;
+      pointer-events:none;
+      z-index: 998;
+      animation: fall var(--dur) linear forwards, sway 1.4s ease-in-out infinite alternate;
+      border-radius: 3px;
+      filter: drop-shadow(0 10px 10px rgba(0,0,0,.2));
+    }
+    @keyframes fall{
+      to{ transform: translateY(calc(100vh + 50px)) rotate(360deg); opacity:.95; }
+    }
+    @keyframes sway{
+      from{ margin-left:-10px }
+      to{ margin-left:10px }
+    }
+
+    /* ====== Responsive ====== */
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns: 1fr}
+      .quotes{grid-template-columns:1fr}
+      .social{grid-template-columns:1fr}
+      .grid3{grid-template-columns:1fr}
+      .form{grid-template-columns:1fr}
+      .brand{min-width:auto}
+    }
+    @media (max-width: 720px){
+      .nav-links{display:none}
+      .burger{display:inline-flex}
+    }
+
+    /* Mobile nav drawer */
+    .drawer{
+      position:fixed; inset:0;
+      display:none;
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(10px);
+      z-index:90;
+      padding: 16px;
+    }
+    .drawer .panel{
+      margin-left:auto;
+      width:min(360px, 100%);
+      border-radius: 22px;
+      background: rgba(10,10,30,.86);
+      border:1px solid rgba(255,255,255,.14);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .drawer .panel .stack{display:flex; flex-direction:column; gap:10px}
+    .drawer.show{display:block}
+
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <div class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="Vacations by Makayla">
+        <div class="brand-badge" aria-hidden="true"></div>
+        <div class="brand-title">
+          <strong>Vacations by Makayla</strong>
+          <span>Disney • Cruises • Universal • All-Inclusive</span>
+        </div>
+      </a>
+
+      <div class="nav-links" aria-label="Primary navigation">
+        <a class="chip" href="#services">Services</a>
+        <a class="chip" href="#destinations">Destinations</a>
+        <a class="chip" href="#testimonials">Testimonials</a>
+        <a class="chip" href="#social">Social</a>
+        <a class="chip primary" href="#quote">Get a Quote ✨</a>
+      </div>
+
+      <button class="btn burger" id="burger" aria-label="Open menu">
+        <span class="dot" aria-hidden="true"></span>
+        Menu
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="panel">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
+        <strong style="font-size:14px;">Menu</strong>
+        <button class="x" id="drawerClose" aria-label="Close menu">✕</button>
+      </div>
+      <div class="stack">
+        <a class="chip" href="#services" data-close-drawer>Services</a>
+        <a class="chip" href="#destinations" data-close-drawer>Destinations</a>
+        <a class="chip" href="#testimonials" data-close-drawer>Testimonials</a>
+        <a class="chip" href="#social" data-close-drawer>Social</a>
+        <a class="chip primary" href="#quote" data-close-drawer>Get a Quote ✨</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <main id="top" class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-card">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="spark" aria-hidden="true"></span>
+            Certified travel agent • planning magic, not stress
+          </div>
+
+          <h1>
+            Your next trip, <span class="grad">sprinkled with pixie dust</span> ✨
+          </h1>
+
+          <p class="sub">
+            Hi! I’m Makayla — a certified travel agent specializing in <b>Disney destinations</b>, <b>cruises</b>,
+            <b>Universal</b>, and <b>all-inclusive resorts</b>. I provide personalized planning and support before
+            <i>and</i> during your trip, <b>at no additional cost</b>.
+          </p>
+
+          <div class="cta-row">
+            <button class="btn primary" id="openQuiz">
+              <span class="dot" aria-hidden="true"></span>
+              Take the “Trip Vibe” Quiz
+            </button>
+
+            <a class="btn" href="#quote">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 11.5h10M7 15.5h7M7 7.5h10M6.5 20.5h11A2.5 2.5 0 0 0 20 18V6A2.5 2.5 0 0 0 17.5 3.5h-11A2.5 2.5 0 0 0 4 6v12A2.5 2.5 0 0 0 6.5 20.5Z" stroke="rgba(255,255,255,.82)" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+              Get a custom quote
+            </a>
+
+            <button class="btn" id="celebrate">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2v4m0 12v4M4.2 4.2l2.8 2.8m10 10 2.8 2.8M2 12h4m12 0h4M4.2 19.8 7 17m10-10 2.8-2.8" stroke="rgba(255,255,255,.82)" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" stroke="rgba(255,255,255,.82)" stroke-width="1.6"/>
+              </svg>
+              Celebrate (confetti!)
+            </button>
+
+            <span class="hint">Tip: move your mouse for pixie dust ✨</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-card hero-mini" aria-label="Quick picks and highlights">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+          <div>
+            <div class="tag"><i></i> Quick Picks</div>
+            <div style="font-size:13px; color:rgba(245,246,255,.82); line-height:1.35;">
+              Tap a card to “save” it to your trip wishlist.
+            </div>
+          </div>
+
+          <div class="orbit" aria-hidden="true">
+            <svg viewBox="0 0 220 220">
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ffd54a"/>
+                  <stop offset=".55" stop-color="#ff4fd8"/>
+                  <stop offset="1" stop-color="#3de5ff"/>
+                </linearGradient>
+              </defs>
+              <circle cx="110" cy="110" r="74"></circle>
+              <circle cx="110" cy="110" r="42" opacity=".55"></circle>
+              <g class="planet">
+                <circle cx="110" cy="36" r="10"></circle>
+                <circle cx="110" cy="36" r="18" opacity=".10"></circle>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="float-tiles" id="tiles">
+          <div class="tile" data-save="Disney Parks">
+            <div class="tile-top">
+              <h3>Disney Parks</h3>
+              <span class="pill">✨ iconic</span>
+            </div>
+            <p>Best for: first timers, character dining, and “main character energy.”</p>
+          </div>
+
+          <div class="tile" data-save="Disney Cruises">
+            <div class="tile-top">
+              <h3>Disney Cruise</h3>
+              <span class="pill">🛳️ easy</span>
+            </div>
+            <p>Best for: low-stress vacationing with entertainment already planned.</p>
+          </div>
+
+          <div class="tile" data-save="Universal">
+            <div class="tile-top">
+              <h3>Universal</h3>
+              <span class="pill">🎢 thrill</span>
+            </div>
+            <p>Best for: coasters, Harry Potter fans, and foodies who love CityWalk.</p>
+          </div>
+
+          <div class="tile" data-save="All-Inclusive Resorts">
+            <div class="tile-top">
+              <h3>All-Inclusive</h3>
+              <span class="pill">🌴 relax</span>
+            </div>
+            <p>Best for: beach + cocktails + “I’m not lifting a finger” energy.</p>
+          </div>
+        </div>
+
+        <div class="glowline"></div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <div style="color:rgba(245,246,255,.80); font-size:13px;">
+            <b id="savedCount">0</b> saved to wishlist
+          </div>
+          <button class="btn" id="viewWishlist">View wishlist</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div class="wrap"><div class="glowline"></div></div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>What I help you with</h2>
+          <p>Planning can be overwhelming — so I make it fun, personalized, and smooth from start to “we’re boarding!”</p>
+        </div>
+      </div>
+
+      <div class="grid3">
+        <div class="card">
+          <div class="tag"><i></i> Custom planning</div>
+          <h3>Build your perfect itinerary</h3>
+          <p>Resorts, tickets, dining, park plans, cruise excursions, and the little details that make it magical.</p>
+        </div>
+        <div class="card">
+          <div class="tag"><i></i> Pro tips</div>
+          <h3>Skip the lines (mentally)</h3>
+          <p>Strategy, timing, room categories, and “do this first” recommendations based on your vibe.</p>
+        </div>
+        <div class="card">
+          <div class="tag"><i></i> Ongoing support</div>
+          <h3>Help during your trip</h3>
+          <p>If you need a quick pivot, I’m in your corner — before and during travel.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTINATIONS -->
+  <section id="destinations">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Pick your adventure</h2>
+          <p>Scroll the cards and click one to “favorite” it. (This will later link to deeper pages.)</p>
+        </div>
+        <button class="btn" id="scrollSpots">Auto-scroll ✨</button>
+      </div>
+
+      <div class="carousel" id="carousel">
+        <article class="spot" data-fav="Walt Disney World">
+          <div class="img"></div>
+          <div class="body">
+            <div class="row">
+              <h4>Walt Disney World</h4>
+              <div class="meter"><span></span> most popular</div>
+            </div>
+            <p>Perfect if you want “full immersion” with iconic parks, resorts, and nonstop magic.</p>
+          </div>
+        </article>
+
+        <article class="spot" data-fav="Disneyland">
+          <div class="img"></div>
+          <div class="body">
+            <div class="row">
+              <h4>Disneyland</h4>
+              <div class="meter"><span></span> classic</div>
+            </div>
+            <p>Compact, nostalgic, and extremely walkable — a great “long weekend” Disney fix.</p>
+          </div>
+        </article>
+
+        <article class="spot" data-fav="Disney Cruise Line">
+          <div class="img"></div>
+          <div class="body">
+            <div class="row">
+              <h4>Disney Cruise Line</h4>
+              <div class="meter"><span></span> easiest</div>
+            </div>
+            <p>Entertainment + dining + relaxation all in one place. You just… show up and enjoy.</p>
+          </div>
+        </article>
+
+        <article class="spot" data-fav="Universal Orlando">
+          <div class="img"></div>
+          <div class="body">
+            <div class="row">
+              <h4>Universal Orlando</h4>
+              <div class="meter"><span></span> thrills</div>
+            </div>
+            <p>Coasters, Wizarding World, and some of the best theme park food vibes around.</p>
+          </div>
+        </article>
+
+        <article class="spot" data-fav="All-Inclusive Resort">
+          <div class="img"></div>
+          <div class="body">
+            <div class="row">
+              <h4>All-Inclusive Resort</h4>
+              <div class="meter"><span></span> relax</div>
+            </div>
+            <p>Beach days, easy dining, and “no decisions” energy — great for couples or groups.</p>
+          </div>
+        </article>
+      </div>
+
+      <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+        <div class="hint">Favorites: <b id="favCount">0</b></div>
+        <button class="btn" id="clearFavs">Clear favorites</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Client love</h2>
+          <p>These are placeholders — swap in real reviews later.</p>
+        </div>
+      </div>
+
+      <div class="quotes">
+        <div class="quote">
+          <p class="big">“Makayla planned everything so we could actually relax. The park plan was PERFECT and we didn’t feel rushed once.”</p>
+          <div class="who">
+            <div class="avatar" aria-hidden="true"></div>
+            <div><b>Jess & Mike</b> • Disney</div>
+          </div>
+        </div>
+        <div class="quote">
+          <p class="big">“We were overwhelmed by options… and she made it fun. The resort she picked was exactly our vibe.”</p>
+          <div class="who">
+            <div class="avatar" aria-hidden="true"></div>
+            <div><b>Hannah</b> • All-Inclusive</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL -->
+  <section id="social">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Live social vibes</h2>
+          <p>This is a mock “live scrolling” feed. Later we can embed Instagram/TikTok (or use a social widget) to do this for real.</p>
+        </div>
+      </div>
+
+      <div class="social">
+        <div class="card" style="min-height:320px;">
+          <div class="tag"><i></i> About Makayla</div>
+          <h3>Planning magic, not stress ✨</h3>
+          <p style="margin-top:6px;">
+            Hi! I’m Makayla, a certified travel agent specializing in Disney destinations, cruises, Universal,
+            and all-inclusive resorts. I provide personalized planning and ongoing support before and during your trip,
+            at no additional cost.
+          </p>
+
+          <div class="glowline"></div>
+
+          <p class="small">
+            Want a custom quote? Use the form below — I’ll follow up with a trip plan tailored to your budget and vibe.
+          </p>
+        </div>
+
+        <div class="feed" aria-label="Social feed mock">
+          <div class="feed-top">
+            <strong>Social Feed (Mock)</strong>
+            <button class="btn" id="shufflePosts" style="padding:10px 12px; border-radius:14px;">Shuffle ✨</button>
+          </div>
+          <div class="feed-list" id="feedList">
+            <!-- posts inserted by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE FORM -->
+  <section id="quote">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Get a custom quote</h2>
+          <p>Fill this out and I’ll reach out with options (Disney, cruises, Universal, and all-inclusive).</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <form class="form" id="quoteForm">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" placeholder="Your name" required />
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@email.com" required />
+          </div>
+
+          <div class="field">
+            <label for="type">Trip Type</label>
+            <select id="type" name="type">
+              <option>Disney (World / Land)</option>
+              <option>Disney Cruise</option>
+              <option>Universal</option>
+              <option>All-Inclusive Resort</option>
+              <option>Cruise (Other)</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="budget">Budget (rough)</label>
+            <select id="budget" name="budget">
+              <option>Under $1,500</option>
+              <option>$1,500 – $3,000</option>
+              <option>$3,000 – $6,000</option>
+              <option>$6,000+</option>
+              <option>I’m flexible</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="notes">Anything you want me to know?</label>
+            <textarea id="notes" name="notes" placeholder="Dates, # of travelers, must-dos, vibe, etc."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn primary" type="submit">
+              <span class="dot" aria-hidden="true"></span>
+              Send request
+            </button>
+            <span class="hint" id="formStatus">This mock just shows a success message.</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="glowline"></div></div>
+
+  <footer>
+    <div class="wrap foot">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div class="brand-badge" aria-hidden="true" style="width:32px;height:32px;border-radius:12px;"></div>
+        <div>
+          <div><b>Vacations by Makayla</b></div>
+          <div style="color:rgba(245,246,255,.65); font-size:12px;">Travel planning • Disney adult energy ✨</div>
+        </div>
+      </div>
+
+      <div class="contact-mini">
+        <span class="mini">Email: <b>travelwithmakaylasst@gmail.com</b></span>
+        <span class="mini">Phone: <b>615-924-9756</b></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- QUIZ MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Trip Vibe Quiz">
+      <div class="modal-head">
+        <strong>Trip Vibe Quiz ✨</strong>
+        <button class="x" id="closeQuiz" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="quiz-card">
+          <h4>1) Pick your energy</h4>
+          <select id="qEnergy">
+            <option value="chill">Chill & cozy</option>
+            <option value="balanced">Balanced</option>
+            <option value="hype">Hype me up</option>
+          </select>
+
+          <h4 style="margin-top:14px;">2) What’s most important?</h4>
+          <select id="qPriority">
+            <option value="magic">Magic & nostalgia</option>
+            <option value="thrills">Thrills & rides</option>
+            <option value="rest">Rest & beaches</option>
+            <option value="easy">Everything handled for me</option>
+          </select>
+
+          <h4 style="margin-top:14px;">3) Who’s going?</h4>
+          <select id="qGroup">
+            <option value="couple">Couple</option>
+            <option value="friends">Friends</option>
+            <option value="family">Family</option>
+            <option value="solo">Solo</option>
+          </select>
+
+          <div class="row">
+            <button class="btn primary" id="getResult">
+              <span class="dot" aria-hidden="true"></span>
+              Reveal my vibe
+            </button>
+            <button class="btn" id="copyResult">Copy result</button>
+          </div>
+
+          <p class="small" style="margin-top:10px;">
+            This is just for fun — we’ll still tailor the quote to your exact trip.
+          </p>
+        </div>
+
+        <div class="result" id="resultBox">
+          <div class="badge"><span class="b" aria-hidden="true"></span> Your result</div>
+          <h3 style="margin:0 0 8px;">Take the quiz to see your recommendation ✨</h3>
+          <p class="small" id="resultText">Answer the questions and hit “Reveal my vibe”.</p>
+          <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn" id="sendToForm">Send to quote form</button>
+            <button class="btn" id="confettiSmall">Tiny confetti</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ====== Helpers ======
+    const $ = (sel, el=document) => el.querySelector(sel);
+    const $$ = (sel, el=document) => Array.from(el.querySelectorAll(sel));
+
+    // ====== Mobile drawer ======
+    const drawer = $("#drawer");
+    $("#burger").addEventListener("click", () => drawer.classList.add("show"));
+    $("#drawerClose").addEventListener("click", () => drawer.classList.remove("show"));
+    drawer.addEventListener("click", (e) => {
+      if (e.target === drawer) drawer.classList.remove("show");
+    });
+    $$("[data-close-drawer]").forEach(a => a.addEventListener("click", () => drawer.classList.remove("show")));
+
+    // ====== Pixie dust trail ======
+    let dustCooldown = 0;
+    window.addEventListener("mousemove", (e) => {
+      const now = performance.now();
+      if (now - dustCooldown < 18) return; // throttle
+      dustCooldown = now;
+      const d = document.createElement("div");
+      d.className = "dust";
+      d.style.left = e.clientX + "px";
+      d.style.top  = e.clientY + "px";
+      // tiny variety
+      const s = (Math.random() * 0.7 + 0.65).toFixed(2);
+      d.style.transform = `translate(-50%,-50%) scale(${s})`;
+      document.body.appendChild(d);
+      setTimeout(() => d.remove(), 900);
+    });
+
+    // ====== Confetti burst ======
+    function confettiBurst(count=70){
+      const colors = [
+        "linear-gradient(135deg, rgba(255,213,74,.95), rgba(255,79,216,.9))",
+        "linear-gradient(135deg, rgba(61,229,255,.95), rgba(124,92,255,.9))",
+        "linear-gradient(135deg, rgba(0,255,168,.95), rgba(61,229,255,.9))",
+        "linear-gradient(135deg, rgba(255,79,216,.95), rgba(124,92,255,.9))",
+      ];
+      for(let i=0;i<count;i++){
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = (Math.random()*100) + "vw";
+        c.style.setProperty("--dur", (Math.random()*1.6 + 1.8) + "s");
+        c.style.background = colors[Math.floor(Math.random()*colors.length)];
+        c.style.width = (Math.random()*8 + 6) + "px";
+        c.style.height = (Math.random()*10 + 10) + "px";
+        c.style.transform = `translateY(-20px) rotate(${Math.random()*360}deg)`;
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(), 3600);
+      }
+    }
+    $("#celebrate").addEventListener("click", () => confettiBurst(90));
+
+    // ====== Wishlist saves ======
+    const wishlist = new Set();
+    const savedCount = $("#savedCount");
+
+    function updateSavedCount(){
+      savedCount.textContent = wishlist.size;
+    }
+
+    $("#tiles").addEventListener("click", (e) => {
+      const tile = e.target.closest(".tile");
+      if(!tile) return;
+      const name = tile.dataset.save;
+      if(wishlist.has(name)){
+        wishlist.delete(name);
+        tile.style.filter = "none";
+        tile.style.transform = "";
+      }else{
+        wishlist.add(name);
+        tile.style.filter = "brightness(1.08)";
+        tile.style.transform = "translateY(-4px) rotate(-.2deg)";
+        confettiBurst(18);
+      }
+      updateSavedCount();
+    });
+
+    $("#viewWishlist").addEventListener("click", () => {
+      if(wishlist.size === 0){
+        alert("No saves yet — tap a Quick Pick card to add one ✨");
+      }else{
+        alert("Wishlist:\n\n• " + Array.from(wishlist).join("\n• "));
+      }
+    });
+
+    // ====== Destinations favorites ======
+    const favs = new Set();
+    const favCount = $("#favCount");
+
+    function updateFavs(){
+      favCount.textContent = favs.size;
+    }
+
+    $$("#carousel .spot").forEach(spot => {
+      spot.addEventListener("click", () => {
+        const name = spot.dataset.fav;
+        if(favs.has(name)){
+          favs.delete(name);
+          spot.style.outline = "";
+          spot.style.boxShadow = "";
+        }else{
+          favs.add(name);
+          spot.style.outline = "2px solid rgba(61,229,255,.35)";
+          spot.style.boxShadow = "0 22px 72px rgba(61,229,255,.12), 0 22px 72px rgba(0,0,0,.25)";
+          confettiBurst(14);
+        }
+        updateFavs();
+      });
+    });
+
+    $("#clearFavs").addEventListener("click", () => {
+      favs.clear();
+      $$("#carousel .spot").forEach(s => { s.style.outline=""; s.style.boxShadow=""; });
+      updateFavs();
+    });
+
+    // Auto-scroll carousel
+    let autoScrollOn = false;
+    let autoScrollTimer = null;
+
+    $("#scrollSpots").addEventListener("click", () => {
+      autoScrollOn = !autoScrollOn;
+      $("#scrollSpots").textContent = autoScrollOn ? "Stop auto-scroll" : "Auto-scroll ✨";
+      const car = $("#carousel");
+
+      if(autoScrollOn){
+        autoScrollTimer = setInterval(() => {
+          car.scrollBy({left: 340, behavior:"smooth"});
+          // wrap-ish
+          if (car.scrollLeft + car.clientWidth >= car.scrollWidth - 10){
+            car.scrollTo({left:0, behavior:"smooth"});
+          }
+        }, 2200);
+      }else{
+        clearInterval(autoScrollTimer);
+      }
+    });
+
+    // ====== Social mock feed ======
+    const posts = [
+      {title:"✨ Disney day plan", text:"Three things I always build into your itinerary: breaks, snacks, and one “wow” moment."},
+      {title:"🛳️ Cruise tip", text:"Pick the vibe first: chill, party, or family-friendly — then we choose the ship + itinerary."},
+      {title:"🎢 Universal strategy", text:"The best day is the one that’s paced right. I’ll help you plan the order (and the snacks)."},
+      {title:"🌴 All-inclusive energy", text:"If you want ‘no decisions’ energy, I’ve got resort shortlists ready for your budget."},
+      {title:"🧳 Packing hack", text:"Bring a mini pharmacy pouch + portable charger. You’ll thank yourself."},
+      {title:"📌 New quote requests", text:"Fill out the form and I’ll respond with options tailored to you (not a generic template)."},
+    ];
+
+    function renderPosts(){
+      const list = $("#feedList");
+      list.innerHTML = "";
+      posts.forEach(p => {
+        const el = document.createElement("div");
+        el.className = "post";
+        el.innerHTML = `
+          <div class="thumb" aria-hidden="true"></div>
+          <div class="meta">
+            <b>${p.title}</b>
+            <span>${p.text}</span>
+          </div>
+        `;
+        el.addEventListener("click", () => confettiBurst(10));
+        list.appendChild(el);
+      });
+    }
+    renderPosts();
+
+    $("#shufflePosts").addEventListener("click", () => {
+      posts.sort(() => Math.random() - 0.5);
+      renderPosts();
+      confettiBurst(14);
+    });
+
+    // ====== Quote form mock submit ======
+    $("#quoteForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      $("#formStatus").textContent = "Sent! ✨ (Mock) — this will later submit to email / CRM.";
+      confettiBurst(55);
+      setTimeout(()=> $("#formStatus").textContent = "This mock just shows a success message.", 4200);
+      e.target.reset();
+    });
+
+    // ====== Quiz modal ======
+    const modalBackdrop = $("#modalBackdrop");
+    const openQuiz = () => { modalBackdrop.style.display = "flex"; modalBackdrop.setAttribute("aria-hidden","false"); };
+    const closeQuiz = () => { modalBackdrop.style.display = "none"; modalBackdrop.setAttribute("aria-hidden","true"); };
+
+    $("#openQuiz").addEventListener("click", openQuiz);
+    $("#closeQuiz").addEventListener("click", closeQuiz);
+    modalBackdrop.addEventListener("click", (e) => { if(e.target === modalBackdrop) closeQuiz(); });
+    window.addEventListener("keydown", (e) => { if(e.key === "Escape") closeQuiz(); });
+
+    function getRecommendation(){
+      const energy = $("#qEnergy").value;
+      const priority = $("#qPriority").value;
+      const group = $("#qGroup").value;
+
+      // Simple fun logic
+      if(priority === "magic") {
+        return {
+          title: "✨ Main-Character Magic",
+          text: "Recommendation: Disney Parks (World or Land). I’ll build you a paced itinerary with ‘wow’ moments + cozy breaks. Perfect for nostalgia lovers.",
+          tag: "Disney"
+        };
+      }
+      if(priority === "easy") {
+        return {
+          title: "🛳️ “Just Show Up” Mode",
+          text: "Recommendation: Disney Cruise (or a cruise that matches your vibe). You get entertainment + dining + relaxation bundled — easiest trip energy.",
+          tag: "Cruise"
+        };
+      }
+      if(priority === "thrills") {
+        return {
+          title: "🎢 Adrenaline & Butterbeer",
+          text: "Recommendation: Universal. We’ll plan ride order, food stops, and time it so you’re not stuck in the chaos all day.",
+          tag: "Universal"
+        };
+      }
+      // rest
+      if(energy === "chill" || group === "couple") {
+        return {
+          title: "🌴 Beach-Brain Bliss",
+          text: "Recommendation: All-Inclusive Resort. I’ll shortlist resorts for your budget + vibe (romantic, lively, or super quiet).",
+          tag: "All-Inclusive"
+        };
+      }
+      return {
+        title: "✨ Balanced Adventure",
+        text: "Recommendation: A split trip (example: theme parks + one rest day) or a cruise with excursions. We’ll tailor it to your exact vibe.",
+        tag: "Custom"
+      };
+    }
+
+    let lastResult = null;
+
+    $("#getResult").addEventListener("click", () => {
+      lastResult = getRecommendation();
+      $("#resultBox").querySelector("h3").textContent = lastResult.title;
+      $("#resultText").textContent = lastResult.text;
+      confettiBurst(26);
+    });
+
+    $("#copyResult").addEventListener("click", async () => {
+      if(!lastResult){
+        alert("Run the quiz first ✨");
+        return;
+      }
+      try{
+        await navigator.clipboard.writeText(`${lastResult.title}\n${lastResult.text}`);
+        alert("Copied!");
+      }catch{
+        alert("Copy failed (browser permission).");
+      }
+    });
+
+    $("#sendToForm").addEventListener("click", () => {
+      if(!lastResult){
+        alert("Run the quiz first ✨");
+        return;
+      }
+      closeQuiz();
+      // scroll to form + prefill notes
+      document.querySelector("#quote").scrollIntoView({behavior:"smooth"});
+      setTimeout(() => {
+        const notes = $("#notes");
+        notes.value = `Quiz result: ${lastResult.title}\n${lastResult.text}\n\nAnything else: `;
+        notes.focus();
+      }, 600);
+    });
+
+    $("#confettiSmall").addEventListener("click", () => confettiBurst(24));
+
+  </script>
+</body>
+</html>
